@@ -9,6 +9,14 @@
       "url": "https://github.com/vardhan1609"
     }
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Reddisekharyadav/indianchequeprinter.git"
+  },
+  "homepage": "https://github.com/Reddisekharyadav/indianchequeprinter",
+  "bugs": {
+    "url": "https://github.com/Reddisekharyadav/indianchequeprinter/issues"
+  },
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

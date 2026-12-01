@@ -2,6 +2,11 @@
 
 TypeScript-first cheque-printing utilities for billing, accounting, ERP, and business applications. The framework-independent core validates measured cheque templates, formats Indian amounts and dates, renders exact-size browser previews, and provides browser-print and PDF adapters. React and PDF integrations are optional peers; the core has no runtime dependencies.
 
+## Authors and contributors
+
+- **Marugani Reddi sekhar** — author
+- **Vardhan Vangaveti** — contributor ([GitHub](https://github.com/vardhan1609), [npm](https://www.npmjs.com/~vardhan1609))
+
 > Bank layouts are intentionally blank. Measure a physical cheque and configure its dimensions and field positions yourself. This package does not ship unverified bank coordinates.
 
 ## Install
