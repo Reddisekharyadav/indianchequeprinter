@@ -1,6 +1,6 @@
 {
   "name": "indianchequeprinter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TypeScript-first, framework-independent cheque-printing library with configurable templates, browser printing, PDF export, and optional React components.",
   "author": "Marugani Reddi sekhar",
   "contributors": [

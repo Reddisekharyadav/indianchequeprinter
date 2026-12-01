@@ -52,7 +52,7 @@ else {
     format: 'esm',
     platform: 'browser',
     target: 'es2022',
-    external: ['@pdf-lib/fontkit'],
+    external: ['@pdf-lib/fontkit', 'pdf-lib'],
     outfile: path.join(root, 'dist', 'browser', 'pdf', 'index.js'),
     absWorkingDir: root,
   });

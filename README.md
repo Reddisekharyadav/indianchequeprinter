@@ -27,6 +27,8 @@ PDF export is an optional adapter:
 npm install pdf-lib
 ```
 
+Browser build tools resolve `pdf-lib` from the consuming application; it is not bundled into this package's browser PDF entry.
+
 For Unicode PDF fonts, also install `@pdf-lib/fontkit` and pass the font bytes to the PDF adapter.
 
 ## Core usage

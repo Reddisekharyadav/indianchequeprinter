@@ -47,6 +47,10 @@ test('packed library installs and works for ESM, CommonJS, and TypeScript consum
   assert.equal(manifest.publishConfig.access, 'public');
   assert.equal(manifest.publishConfig.provenance, true);
 
+  const browserPdf = await readFile(path.join(consumerDir, 'node_modules', sourceManifest.name, 'dist', 'browser', 'pdf', 'index.js'), 'utf8');
+  assert.match(browserPdf, /\bfrom\s+["']pdf-lib["']/);
+  assert.ok(browserPdf.length < 100_000, `browser PDF entry is unexpectedly large (${browserPdf.length} bytes)`);
+
   const esmSmoke = spawnSync(process.execPath, [
     '--input-type=module',
     '-e',
