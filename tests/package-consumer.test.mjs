@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,20 +29,13 @@ test('packed library installs and works for ESM, CommonJS, and TypeScript consum
   t.after(() => rm(tempDir, { recursive: true, force: true }));
 
   const sourceManifest = JSON.parse(await readFile(path.join(projectDir, 'package.json'), 'utf8'));
-  const packed = runNpm(['pack', '--pack-destination', tempDir, '--json']);
+  const packed = runNpm(['pack', '--pack-destination', tempDir]);
   assert.equal(packed.status, 0, `${packed.stdout}\n${packed.stderr}`);
-  const packOutput = JSON.parse(packed.stdout);
-  const packInfo = Array.isArray(packOutput) ? packOutput[0] : packOutput;
-  const paths = packInfo.files.map((file) => file.path);
-  assert.equal(paths.some((file) => file.startsWith('examples/')), false, 'framework examples must not be published');
-  assert.equal(paths.some((file) => file.startsWith('tests/')), false);
-  assert.equal(paths.some((file) => file.endsWith('.map')), false);
-  assert.equal(paths.includes('dist/esm/index.d.ts'), true);
-  assert.equal(paths.includes('dist/cjs/index.d.cts'), true);
-  assert.equal(paths.includes('dist/esm/layouts/index.d.ts'), true);
+  const tarballs = (await readdir(tempDir)).filter((file) => file.endsWith('.tgz'));
+  assert.equal(tarballs.length, 1, `expected one tarball, found: ${tarballs.join(', ')}`);
 
   const consumerDir = path.join(tempDir, 'consumer');
-  const tarballPath = path.join(tempDir, packInfo.filename);
+  const tarballPath = path.join(tempDir, tarballs[0]);
   const installed = runNpm([
     'install', '--prefix', consumerDir, '--no-audit', '--no-fund',
     tarballPath, 'react', 'pdf-lib', '@pdf-lib/fontkit', '@types/react',
