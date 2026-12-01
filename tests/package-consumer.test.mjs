@@ -33,7 +33,8 @@ test('packed library installs and works for ESM, CommonJS, and TypeScript consum
   assert.equal(packed.status, 0, `${packed.stdout}\n${packed.stderr}`);
   const packOutput = JSON.parse(packed.stdout);
   const packInfo = Array.isArray(packOutput) ? packOutput[0] : packOutput;
-  assert.equal(packInfo.id, `${sourceManifest.name}@${sourceManifest.version}`);
+  const packageId = packInfo.id ?? `${packInfo.name}@${packInfo.version}`;
+  assert.equal(packageId, `${sourceManifest.name}@${sourceManifest.version}`);
   const paths = packInfo.files.map((file) => file.path);
   assert.equal(paths.some((file) => file.startsWith('examples/')), false, 'framework examples must not be published');
   assert.equal(paths.some((file) => file.startsWith('tests/')), false);
