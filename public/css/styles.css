@@ -1,0 +1,517 @@
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #eff6ff;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Top Navigation */
+.topbar {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #166534;
+  color: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.nav-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Main Container */
+.container {
+  max-width: 1280px;
+  margin: 24px auto;
+  padding: 0 20px 48px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* Cards & Grids */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Buttons & Inputs */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover {
+  background: var(--surface-alt);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: #fecaca;
+  color: var(--danger);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+input, select, textarea {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus, select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--primary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  background: var(--surface-alt);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pill-pdc {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.pill-today {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Cheque Canvas (CTS-2010 203mm x 92mm) */
+.cheque-stage {
+  overflow-x: auto;
+  padding: 16px;
+  background: #e2e8f0;
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: center;
+}
+
+.cheque-leaf {
+  position: relative;
+  width: 203mm;
+  height: 92mm;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #f0fdf4 100%);
+  border: 1px solid #94a3b8;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  font-family: 'Courier New', Courier, monospace;
+  color: #000;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cheque-leaf.back-leaf {
+  background: #ffffff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.chq-guide-header {
+  position: absolute;
+  top: 2mm;
+  left: 8mm;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 8pt;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.chq-ac-payee {
+  position: absolute;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-top: 1.5px solid #000;
+  border-bottom: 1.5px solid #000;
+  padding: 1px 6px;
+  transform: rotate(-18deg);
+  letter-spacing: 0.05em;
+}
+
+.chq-date-boxes {
+  position: absolute;
+  display: flex;
+  gap: 1.2mm;
+}
+
+.chq-digit {
+  width: 5.5mm;
+  height: 6.5mm;
+  border: 1px dashed #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+.chq-payee {
+  position: absolute;
+  font-size: 11pt;
+  font-weight: 700;
+  max-width: 140mm;
+  white-space: nowrap;
+}
+
+.chq-words-1, .chq-words-2 {
+  position: absolute;
+  font-size: 10pt;
+  font-weight: 600;
+  max-width: 122mm;
+}
+
+.chq-amount-box {
+  position: absolute;
+  min-width: 42mm;
+  padding: 1.5mm 3mm;
+  border: 1px dashed #94a3b8;
+  font-size: 11.5pt;
+  font-weight: 700;
+  text-align: left;
+}
+
+.chq-not-above {
+  position: absolute;
+  bottom: 12mm;
+  right: 12mm;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 8.5pt;
+  font-weight: 600;
+}
+
+/* Back of Cheque */
+.back-content {
+  padding: 10mm 14mm;
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  font-size: 10.5pt;
+}
+
+.back-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.back-label {
+  width: 44mm;
+  font-weight: 600;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.back-acc-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm;
+}
+
+.back-acc-char {
+  width: 5mm;
+  height: 6mm;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+/* Bar Chart */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 110px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+.bar-track {
+  height: 14px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+/* Modal */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 780px;
+  width: 94vw;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+/* Print Rules */
+@media print {
+  @page {
+    size: 203mm 92mm;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .topbar,
+  .no-print,
+  .view:not(.active) {
+    display: none !important;
+  }
+
+  .container {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .cheque-stage {
+    padding: 0;
+    background: transparent;
+  }
+
+  .cheque-leaf {
+    border: none;
+    box-shadow: none;
+    background: transparent !important;
+  }
+
+  .chq-guide-header,
+  .chq-digit,
+  .chq-amount-box {
+    border-color: transparent !important;
+  }
+
+  .chq-guide-header {
+    display: none !important;
+  }
+}

@@ -1,0 +1,33 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@latest
+      - run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm test
+      - run: npm exec --yes publint
+      - run: npm exec --yes --package=@arethetypeswrong/cli -- attw --pack
+      - run: npm audit --omit=dev
+      - run: npm ci --prefix examples
+      - run: npm run --prefix examples build
+      - run: npm publish --dry-run --provenance --access public
+      - run: npm publish --provenance --access public

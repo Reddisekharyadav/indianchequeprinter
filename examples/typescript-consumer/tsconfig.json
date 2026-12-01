@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "skipLibCheck": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "paths": {
+      "indianchequeprinter": ["../../dist/esm/index.d.ts"],
+      "indianchequeprinter/templates": ["../../dist/esm/templates/index.d.ts"],
+      "indianchequeprinter/react": ["../../dist/esm/react/index.d.ts"],
+      "indianchequeprinter/pdf": ["../../dist/esm/pdf/index.d.ts"],
+      "indianchequeprinter/layouts": ["../../dist/esm/layouts/index.d.ts"]
+    }
+  },
+  "files": ["index.ts"]
+}

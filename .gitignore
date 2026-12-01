@@ -1,0 +1,12 @@
+node_modules/
+dist/
+examples/node_modules/
+examples/nextjs/.next/
+examples/vite-react/dist/
+.agents/skills/security-audit/
+.claude/
+.playwright-mcp/
+*.log
+*.tgz
+.env
+.env.*

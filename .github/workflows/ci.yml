@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm exec --yes publint
+      - run: npm exec --yes --package=@arethetypeswrong/cli -- attw --pack
+      - run: npm audit --omit=dev
+      - run: npm ci --prefix examples
+      - run: npm run --prefix examples build

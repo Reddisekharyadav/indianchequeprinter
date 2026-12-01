@@ -1,0 +1,143 @@
+{
+  "name": "indianchequeprinter",
+  "version": "1.0.0",
+  "description": "TypeScript-first, framework-independent cheque-printing library with configurable templates, browser printing, PDF export, and optional React components.",
+  "author": "Marugani Reddi sekhar",
+  "contributors": [
+    {
+      "name": "Vardhan Vangaveti",
+      "url": "https://github.com/vardhan1609"
+    }
+  ],
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.cts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./templates": {
+      "import": {
+        "types": "./dist/esm/templates/index.d.ts",
+        "default": "./dist/esm/templates/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/templates/index.d.cts",
+        "default": "./dist/cjs/templates/index.js"
+      }
+    },
+    "./layouts": {
+      "import": {
+        "types": "./dist/esm/layouts/index.d.ts",
+        "default": "./dist/esm/layouts/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/layouts/index.d.cts",
+        "default": "./dist/cjs/layouts/index.js"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/esm/react/index.d.ts",
+        "default": "./dist/esm/react/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/react/index.d.cts",
+        "default": "./dist/cjs/react/index.js"
+      }
+    },
+    "./pdf": {
+      "browser": {
+        "types": "./dist/esm/pdf/index.d.ts",
+        "default": "./dist/browser/pdf/index.js"
+      },
+      "import": {
+        "types": "./dist/esm/pdf/index.d.ts",
+        "default": "./dist/esm/pdf/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/pdf/index.d.cts",
+        "default": "./dist/cjs/pdf/index.js"
+      }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "templates": ["dist/esm/templates/index.d.ts"],
+      "layouts": ["dist/esm/layouts/index.d.ts"],
+      "react": ["dist/esm/react/index.d.ts"],
+      "pdf": ["dist/esm/pdf/index.d.ts"]
+    }
+  },
+  "sideEffects": false,
+  "bin": {
+    "indianchequeprinter": "server.mjs"
+  },
+  "files": [
+    "dist/",
+    "server.mjs",
+    "public/",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "cheque",
+    "cheque-printing",
+    "cts-2010",
+    "indian-cheque",
+    "rtgs",
+    "neft",
+    "ledger",
+    "open-source"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@pdf-lib/fontkit": {
+      "optional": true
+    },
+    "pdf-lib": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

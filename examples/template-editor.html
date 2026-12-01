@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Cheque template editor</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f3f5f8; }
+    body { margin: 0; }
+    header { background: #fff; border-bottom: 1px solid #dce1e8; padding: 1rem 1.5rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 .35rem; }
+    p { margin: .25rem 0; color: #526078; }
+    main { display: grid; grid-template-columns: minmax(17rem, 21rem) minmax(20rem, 1fr); gap: 1rem; padding: 1rem; }
+    aside, .workspace { background: #fff; border: 1px solid #dce1e8; border-radius: .6rem; padding: 1rem; min-width: 0; }
+    aside { display: flex; flex-direction: column; gap: .85rem; }
+    section { border-bottom: 1px solid #e7eaf0; padding-bottom: .85rem; }
+    section:last-child { border-bottom: 0; }
+    h2 { font-size: 1rem; margin: 0 0 .6rem; }
+    label { display: grid; gap: .25rem; font-size: .82rem; font-weight: 600; margin: .45rem 0; }
+    input, select, button { font: inherit; }
+    input, select { box-sizing: border-box; width: 100%; padding: .42rem; border: 1px solid #c8d0dc; border-radius: .35rem; }
+    input[type="checkbox"] { width: auto; }
+    button { border: 1px solid #bac5d5; border-radius: .4rem; background: #fff; padding: .48rem .7rem; cursor: pointer; }
+    button.primary { color: #fff; border-color: #1459c7; background: #1459c7; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .workspace { overflow: hidden; }
+    .stage { min-height: 20rem; overflow: auto; background: #e8ecf2; border-radius: .4rem; padding: 1rem; }
+    #canvas { box-sizing: border-box; position: relative; overflow: hidden; transform-origin: top left; background-color: #fff; border: 1px solid #7d8798; }
+    #canvas [data-field] { position: absolute; white-space: pre; user-select: none; cursor: move; }
+    #canvas [data-field].selected { outline: 1px dashed #1459c7; outline-offset: 2px; }
+    #status { min-height: 1.5rem; color: #35435b; }
+    .muted { font-size: .78rem; color: #68758a; }
+    @media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cheque template editor</h1>
+    <p>Measure your own cheque and set the dimensions and field positions. Bank templates are blank scaffolds; no bank coordinates are supplied.</p>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>Paper and calibration</h2>
+        <div class="row">
+          <label>Width (mm)<input id="width" type="number" min="1" step="0.1" placeholder="Measured width"></label>
+          <label>Height (mm)<input id="height" type="number" min="1" step="0.1" placeholder="Measured height"></label>
+        </div>
+        <div class="row">
+          <label>X offset (mm)<input id="offset-x" type="number" step="0.1" value="0"></label>
+          <label>Y offset (mm)<input id="offset-y" type="number" step="0.1" value="0"></label>
+        </div>
+        <label>Cheque background (PNG, JPEG, or WebP; max 5 MB)<input id="background" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      </section>
+      <section>
+        <h2>Preview data</h2>
+        <label>Payee<input id="payee" value="Example supplier"></label>
+        <div class="row">
+          <label>Date<input id="date" type="date" value="2026-11-30"></label>
+          <label>Amount<input id="amount" type="number" min="0" step="0.01" value="12850"></label>
+        </div>
+        <label>Custom field values (JSON object)<textarea id="custom-data" rows="3" placeholder='{"beneficiaryName":"Example supplier"}'></textarea></label>
+      </section>
+      <section>
+        <h2>Fields</h2>
+        <div class="row">
+          <select id="new-kind" aria-label="New field type">
+            <option value="text">Text</option>
+            <option value="date">Date</option>
+            <option value="amount">Amount</option>
+            <option value="amount-in-words">Amount in words</option>
+          </select>
+          <button id="add-field" type="button">Add field</button>
+        </div>
+        <label>Selected field<select id="field-list" aria-label="Selected field"><option value="">None</option></select></label>
+        <div id="field-editor" class="muted">Select or add a field to edit it.</div>
+      </section>
+      <section>
+        <h2>Template files</h2>
+        <div class="actions">
+          <button id="save" type="button">Save locally</button>
+          <button id="export" type="button">Export JSON</button>
+          <button id="import-button" type="button">Import JSON</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p class="muted">Local save stores the template in this browser only.</p>
+      </section>
+      <section>
+        <h2>Print</h2>
+        <div class="actions">
+          <button id="test-print" type="button">Print calibration test</button>
+          <button class="primary" id="print" type="button">Print cheque</button>
+          <button id="download-pdf" type="button">Download PDF</button>
+        </div>
+        <p class="muted">The preview may be zoomed to fit this screen. Print/PDF output uses the measured physical size without fit-to-page scaling.</p>
+      </section>
+      <div id="status" role="status" aria-live="polite"></div>
+    </aside>
+    <section class="workspace">
+      <h2>Live preview</h2>
+      <div id="stage" class="stage"><div id="canvas" aria-label="Cheque template preview"></div></div>
+      <p class="muted">Drag a field to adjust its position. Fine-tune exact millimeter values in the selected field controls.</p>
+    </section>
+  </main>
+  <script type="module" src="/examples/template-editor.mjs"></script>
+</body>
+</html>
